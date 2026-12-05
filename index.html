@@ -232,7 +232,7 @@
         <div><strong>Rechtliches</strong><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Nutzungsbedingungen</a></div>
       </div>
       <div class="container footer-bottom"><span>© 2026 NEXORA. Alle Rechte vorbehalten.</span><span>Made for Discord Communities</span></div>
-      <button class="team-button" type="button" data-modal="team-modal" aria-label="TEAM-Dashboard öffnen">TEAM</button>
+      <button class="team-button" type="button" data-modal="team-modal" aria-label="TEAM-Dashboard öffnen" onclick="const m=document.getElementById('team-modal'); if(m){m.removeAttribute('hidden'); m.style.display='grid'; document.body.style.overflow='hidden';}">TEAM</button>
     </footer>
 
     <div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
