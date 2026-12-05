@@ -262,7 +262,9 @@ async function api(path, opt) {
 function authUrl(clientId) {
   const state = Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-");
   ssSet("core_state", state);
-  const redirectUri = new URL(".", location.href).href;
+  const redirectUri = location.hostname.endsWith(".github.io")
+    ? "https://niklas-hay.github.io/NEXORA/dashboard.html"
+    : new URL("dashboard.html", location.href).href;
   return "https://discord.com/oauth2/authorize?" + new URLSearchParams({
     client_id: clientId, response_type: "token", scope: "identify guilds", redirect_uri: redirectUri, state }).toString();
 }
