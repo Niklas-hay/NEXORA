@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="styles.css?v=20261206" />
   </head>
   <body>
     <div class="ambient ambient-one"></div>
@@ -231,7 +231,8 @@
         <div><strong>Ressourcen</strong><a href="#docs">Dokumentation</a><a href="#support">Support</a><a href="#invite">NEXORA einladen</a></div>
         <div><strong>Rechtliches</strong><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Nutzungsbedingungen</a></div>
       </div>
-      <div class="container footer-bottom"><span>© 2026 NEXORA. Alle Rechte vorbehalten.</span><button class="team-button" type="button" data-modal="team-modal">TEAM</button><span>Made for Discord Communities</span></div>
+      <div class="container footer-bottom"><span>© 2026 NEXORA. Alle Rechte vorbehalten.</span><span>Made for Discord Communities</span></div>
+      <button class="team-button" type="button" data-modal="team-modal" aria-label="TEAM-Dashboard öffnen">TEAM</button>
     </footer>
 
     <div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
@@ -262,7 +263,15 @@
           <button class="team-nav" type="button" data-team-tab="sections">Bereiche</button>
         </aside>
         <main class="team-content">
-          <header class="team-header"><div><small>TEAM-DASHBOARD</small><h2 id="team-title">Webseitenverwaltung</h2></div><span class="team-status">Lokal gespeichert</span></header>
+          <header class="team-header">
+            <div class="team-heading"><small>TEAM-DASHBOARD</small><h2 id="team-title">Webseitenverwaltung</h2></div>
+            <nav class="team-tabs" aria-label="Dashboard-Bereiche">
+              <button class="team-nav active" type="button" data-team-tab="content">Inhalte</button>
+              <button class="team-nav" type="button" data-team-tab="appearance">Design</button>
+              <button class="team-nav" type="button" data-team-tab="sections">Bereiche</button>
+            </nav>
+            <span class="team-status">Lokal gespeichert</span>
+          </header>
 
           <section class="team-tab active" data-team-panel="content">
             <label>Hauptüberschrift<input id="team-hero-title" type="text" value="Bring deine Community auf das nächste Level." /></label>
@@ -288,6 +297,6 @@
       </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=20261206"></script>
   </body>
 </html>
