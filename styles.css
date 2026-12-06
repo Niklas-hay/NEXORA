@@ -476,7 +476,8 @@ body.team-compact .hero { min-height: 440px; }
 .support-card small, .footer-grid > div:not(.footer-brand) a { font-size: 11px; }
 .footer-brand p { font-size: 12px; }
 .footer-bottom { font-size: 10px; }
-.team-button { height: 24px; font-size: 10px; line-height: 24px; padding: 0 9px; }
+.team-button { height: 18px; font-size: 6px; line-height: 18px; padding: 0 7px; opacity: .42; background: rgba(9,12,37,.42); }
+.team-button:hover, .team-button:focus-visible { opacity: 1; color: #fff; background: rgba(24,27,68,.95); }
 .team-header small { font-size: 10px; }
 .team-status { font-size: 10px; }
 .team-dashboard-link { font-size: 11px; }
