@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b1b" />
+    <meta name="description" content="Öffentliche NEXORA-Dashboard-Vorschau für Module, Community-Statistiken und Systemeinstellungen." />
+    <meta name="nexora-backend-url" content="" />
+    <title>Dashboard | NEXORA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="dashboard.css?v=20261206" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="./" aria-label="Zur NEXORA-Startseite">
+          <span class="brand-mark">N</span>
+          <span class="brand-name">NEXORA<small>CONTROL CENTER</small></span>
+        </a>
+
+        <div class="workspace-label">WORKSPACE <span>PREVIEW</span></div>
+        <nav class="side-nav" aria-label="Dashboard-Navigation">
+          <button class="nav-item active" type="button" data-view-target="overview" aria-current="page"><span class="nav-glyph">◫</span>Übersicht</button>
+          <button class="nav-item" type="button" data-view-target="modules"><span class="nav-glyph">▦</span>Module <span class="nav-count">10</span></button>
+          <button class="nav-item" type="button" data-view-target="analytics"><span class="nav-glyph">⌁</span>Statistiken</button>
+          <button class="nav-item" type="button" data-view-target="activity"><span class="nav-glyph">≋</span>Aktivität &amp; Logs</button>
+          <button class="nav-item" type="button" data-view-target="settings"><span class="nav-glyph">⚙</span>Einstellungen</button>
+          <button class="nav-item" type="button" data-view-target="premium"><span class="nav-glyph">◇</span>Premium</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="api-mini"><span class="status-dot" id="sidebar-api-dot"></span><span>Backend<small id="sidebar-api-label">Nicht verbunden</small></span></div>
+          <a href="./" class="back-link"><span>←</span> Zur Website</a>
+        </div>
+      </aside>
+
+      <div class="main-shell">
+        <header class="topbar">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="sidebar"><span></span><span></span><span></span></button>
+          <div class="breadcrumbs"><span>NEXORA</span><b>/</b><span id="current-breadcrumb">Übersicht</span></div>
+          <div class="topbar-right"><span class="preview-badge"><i></i>Öffentliche Vorschau · Ohne Anmeldung</span><a class="home-link" href="./">Startseite <b>↗</b></a></div>
+        </header>
+
+        <main class="content">
+          <section class="dashboard-view" data-view="overview">
+            <div class="page-heading">
+              <div><p class="eyebrow">NEXORA CONTROL CENTER</p><h1>Deine Community.<br /><span>Alles im Blick.</span></h1><p class="page-lead">Ein zentraler Überblick über deine Discord-Community und die NEXORA-Module.</p></div>
+              <button class="refresh-button" id="refresh-status" type="button"><span>↻</span> Status aktualisieren</button>
+            </div>
+
+            <div class="notice" id="connection-notice" role="status" aria-live="polite">
+              <span class="notice-icon">i</span>
+              <p>Öffentliche Vorschau ohne Anmeldung. Es werden keine Discord-Server oder Live-Daten geladen.</p>
+            </div>
+
+            <section class="server-card" aria-label="Discord-Serververbindung">
+              <div class="server-emblem">N</div>
+              <div class="server-copy"><small>DISCORD-SERVER</small><h2 id="server-title">Noch kein Server verbunden</h2><p id="server-description">Serverauswahl ist erst verfügbar, wenn eine sichere Discord-Verbindung eingerichtet ist.</p></div>
+              <span class="state-chip" id="server-state">Nicht verbunden</span>
+              <button class="server-button" type="button" disabled title="Es ist noch keine Serververbindung eingerichtet.">Server auswählen <b>⌄</b></button>
+            </section>
+
+            <div class="stats-grid">
+              <article class="stat-card"><div class="stat-top"><span>Verbundene Server</span><i class="stat-icon purple">◫</i></div><strong>—</strong><small>Keine Serverdaten geladen</small></article>
+              <article class="stat-card"><div class="stat-top"><span>Mitglieder</span><i class="stat-icon blue">♙</i></div><strong>—</strong><small>Keine Live-Statistik verfügbar</small></article>
+              <article class="stat-card"><div class="stat-top"><span>Aktive Module</span><i class="stat-icon purple">▦</i></div><strong>0 <em>/ 10</em></strong><small>Modulsteuerung noch nicht angebunden</small></article>
+              <article class="stat-card"><div class="stat-top"><span>Bot-Verbindung</span><i class="stat-icon cyan">⌁</i></div><strong class="status-value" id="bot-overview-status">Nicht verbunden</strong><small id="bot-overview-detail">Warte auf Backendstatus</small></article>
+            </div>
+
+            <div class="overview-grid">
+              <article class="panel system-panel">
+                <div class="panel-heading"><div><p class="eyebrow">VERBINDUNGEN</p><h2>Systemstatus</h2></div><span class="status-chip" id="api-state"><i class="status-dot"></i><span>Prüfung ausstehend</span></span></div>
+                <div class="system-list">
+                  <div class="system-row"><span class="system-icon">API</span><span><strong>NEXORA Backend</strong><small id="api-detail">Noch nicht geprüft</small></span><b class="system-state" id="api-row-state">Unbekannt</b></div>
+                  <div class="system-row"><span class="system-icon discord-icon">D</span><span><strong>Discord OAuth</strong><small id="oauth-detail">Keine Serveranmeldung in dieser Vorschau</small></span><b class="system-state" id="oauth-row-state">Nicht verbunden</b></div>
+                  <div class="system-row"><span class="system-icon bot-icon">N</span><span><strong>Bot-Statusprüfung</strong><small id="bot-detail">Keine Live-Botdaten geladen</small></span><b class="system-state" id="bot-row-state">Nicht verbunden</b></div>
+                </div>
+              </article>
+              <article class="panel activity-panel">
+                <div class="panel-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Letzte Aktivität</h2></div><button class="text-button" type="button" data-view-target="activity">Alle Logs <span>→</span></button></div>
+                <div class="empty-state compact"><div class="empty-symbol">⌁</div><strong>Noch keine Aktivitäten</strong><p>Aktivitätsdaten erscheinen, sobald Bot und Ereignis-API verbunden sind.</p></div>
+              </article>
+            </div>
+
+            <section class="panel modules-preview">
+              <div class="panel-heading"><div><p class="eyebrow">DEIN NEXORA-SYSTEM</p><h2>Module im Überblick</h2></div><button class="text-button" type="button" data-view-target="modules">Alle Module <span>→</span></button></div>
+              <div class="mini-module-grid">
+                <article><span class="module-mark security">S</span><div><strong>Sentinel</strong><small>Sicherheit</small></div><b>Geplant</b></article>
+                <article><span class="module-mark pulse">P</span><div><strong>Pulse</strong><small>Community-Analysen</small></div><b>Geplant</b></article>
+                <article><span class="module-mark helpdesk">H</span><div><strong>HelpDesk</strong><small>Tickets &amp; Support</small></div><b>Geplant</b></article>
+                <article><span class="module-mark events">E</span><div><strong>Events</strong><small>Veranstaltungen</small></div><b>Geplant</b></article>
+              </div>
+            </section>
+          </section>
+
+          <section class="dashboard-view" data-view="modules" hidden>
+            <div class="page-heading"><div><p class="eyebrow">PRODUKTÜBERSICHT</p><h1>Alle <span>Module.</span></h1><p class="page-lead">Die geplante NEXORA-Plattform vereint zehn spezialisierte Community-Module.</p></div><span class="phase-badge">0 von 10 steuerbar</span></div>
+            <div class="notice"><span class="notice-icon">i</span><p>Diese Module sind Teil der Produktplanung. Ihre Discord-Funktionen sind noch nicht implementiert und werden hier nicht als aktiv dargestellt.</p></div>
+            <div class="module-toolbar"><label class="search-box"><span>⌕</span><input id="module-search" type="search" placeholder="Modul suchen …" autocomplete="off" /></label><div class="filter-list" role="group" aria-label="Module filtern"><button class="filter-button active" type="button" data-module-filter="all">Alle</button><button class="filter-button" type="button" data-module-filter="security">Sicherheit</button><button class="filter-button" type="button" data-module-filter="community">Community</button><button class="filter-button" type="button" data-module-filter="rp">RP</button><button class="filter-button" type="button" data-module-filter="tools">Tools</button></div></div>
+            <p class="result-count" id="module-count" aria-live="polite">10 geplante Module</p>
+            <div class="module-grid" id="module-grid">
+              <article class="module-card" data-category="community" data-search="core serververwaltung automatisierung begrüßung auto roles"><div class="module-card-top"><span class="module-mark core">C</span><span class="module-status">Geplant</span></div><h2>Core</h2><p>Serververwaltung, Begrüßungen, Auto-Roles und Automatisierungen für den Alltag.</p><div class="module-card-foot"><span>Serververwaltung</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="security" data-search="sentinel sicherheit moderation anti raid spam"><div class="module-card-top"><span class="module-mark security">S</span><span class="module-status">Geplant</span></div><h2>Sentinel</h2><p>Moderation, Warnungen und Schutzmechanismen gegen Raid und Spam.</p><div class="module-card-foot"><span>Sicherheit</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="community" data-search="apply bewerbungen personal management"><div class="module-card-top"><span class="module-mark apply">A</span><span class="module-status">Geplant</span></div><h2>Apply</h2><p>Bewerbungsformulare, Statusverwaltung und Team-Auswahl an einem Ort.</p><div class="module-card-foot"><span>Bewerbungen</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="community" data-search="pulse statistik aktivität analytics mitglieder"><div class="module-card-top"><span class="module-mark pulse">P</span><span class="module-status">Geplant</span></div><h2>Pulse</h2><p>Community-Analysen, Mitgliederentwicklung, Aktivität und Ranglisten.</p><div class="module-card-foot"><span>Analysen</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="rp" data-search="citycore roleplay rp dienst personalakten beförderungen"><div class="module-card-top"><span class="module-mark citycore">C</span><span class="module-status">Geplant</span></div><h2>CityCore</h2><p>RP-Verwaltung mit Dienstübersicht, Personalakten und Berichten.</p><div class="module-card-foot"><span>Roleplay</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="community" data-search="quest aufgaben belohnungen xp"><div class="module-card-top"><span class="module-mark quest">Q</span><span class="module-status">Geplant</span></div><h2>Quest</h2><p>Aufgaben und Herausforderungen mit Erfahrungspunkten und Belohnungen.</p><div class="module-card-foot"><span>Engagement</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="tools" data-search="vault backup sicherung wiederherstellen"><div class="module-card-top"><span class="module-mark vault">V</span><span class="module-status">Geplant</span></div><h2>Vault</h2><p>Sichert unterstützte Serverkonfigurationen und macht Backups auffindbar.</p><div class="module-card-foot"><span>Backups</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="community" data-search="events veranstaltungen anmeldung kalender"><div class="module-card-top"><span class="module-mark events">E</span><span class="module-status">Geplant</span></div><h2>Events</h2><p>Veranstaltungen, Anmeldungen, Teilnehmerlisten und Erinnerungen.</p><div class="module-card-foot"><span>Veranstaltungen</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="security" data-search="linkguard links phishing scam schutz"><div class="module-card-top"><span class="module-mark linkguard">L</span><span class="module-status">Geplant</span></div><h2>LinkGuard</h2><p>Erkennung verdächtiger Links und Schutz vor Phishing-Versuchen.</p><div class="module-card-foot"><span>Linkschutz</span><button type="button" disabled>In Planung</button></div></article>
+              <article class="module-card" data-category="tools" data-search="helpdesk support ticket priorität"><div class="module-card-top"><span class="module-mark helpdesk">H</span><span class="module-status">Geplant</span></div><h2>HelpDesk</h2><p>Support-Tickets mit Prioritäten, Teamverwaltung und internen Notizen.</p><div class="module-card-foot"><span>Support</span><button type="button" disabled>In Planung</button></div></article>
+            </div>
+            <div class="empty-state" id="module-empty" hidden><div class="empty-symbol">⌕</div><strong>Keine Module gefunden</strong><p>Ändere den Suchbegriff oder wähle einen anderen Filter.</p></div>
+          </section>
+
+          <section class="dashboard-view" data-view="analytics" hidden>
+            <div class="page-heading"><div><p class="eyebrow">COMMUNITY PULSE</p><h1>Deine <span>Statistiken.</span></h1><p class="page-lead">Aktivität, Wachstum und Community-Entwicklung auf einen Blick.</p></div><span class="phase-badge">Live-Daten nicht verfügbar</span></div>
+            <div class="empty-panel"><div class="empty-state"><div class="empty-symbol chart-symbol">⌁</div><strong>Statistiken erscheinen hier</strong><p>Es sind noch keine Discord-Server oder Analyse-Endpunkte verbunden. Daher zeigen wir keine Beispieldaten als echte Werte.</p><button class="outline-button" type="button" data-view-target="settings">Verbindungsstatus ansehen <span>→</span></button></div></div>
+          </section>
+
+          <section class="dashboard-view" data-view="activity" hidden>
+            <div class="page-heading"><div><p class="eyebrow">SYSTEMPROTOKOLL</p><h1>Aktivität &amp; <span>Logs.</span></h1><p class="page-lead">Nachvollziehbare Ereignisse aus Bot und Serververwaltung.</p></div><span class="phase-badge">Keine Log-API verbunden</span></div>
+            <div class="empty-panel"><div class="empty-state"><div class="empty-symbol">≋</div><strong>Noch keine Protokolle</strong><p>Das Backend enthält derzeit keinen Log-Endpunkt. Es werden keine Ereignisse simuliert.</p></div></div>
+          </section>
+
+          <section class="dashboard-view" data-view="settings" hidden>
+            <div class="page-heading"><div><p class="eyebrow">KONFIGURATION</p><h1>System-<span>einstellungen.</span></h1><p class="page-lead">Verbindungs- und Integrationsstatus dieser öffentlichen Vorschau.</p></div><button class="refresh-button" type="button" data-refresh-status><span>↻</span> Status aktualisieren</button></div>
+            <article class="panel settings-panel"><div class="panel-heading"><div><p class="eyebrow">BACKEND</p><h2>Verbindungen</h2></div><span class="status-chip" id="settings-api-state"><i class="status-dot"></i><span>Noch nicht geprüft</span></span></div><div class="settings-row"><div><strong>API-Verbindung</strong><p id="settings-api-detail">Die Backend-Adresse ist nicht konfiguriert.</p></div><span class="system-state" id="settings-api-value">Nicht verbunden</span></div><div class="settings-row"><div><strong>Discord-Server</strong><p>Ohne Anmeldung und Berechtigungsprüfung werden keine Serverdaten angezeigt.</p></div><span class="system-state">Nicht verbunden</span></div><div class="settings-row"><div><strong>Bot-Steuerung</strong><p>Für Module gibt es noch keine ausführbaren Bot- und Konfigurationsendpunkte.</p></div><span class="system-state">Nicht verfügbar</span></div><div class="settings-note"><strong>Warum ist das Dashboard öffentlich?</strong><p>Die Anmeldung wurde für diese erste Version übersprungen. Private Serverdaten und Änderungen bleiben deshalb deaktiviert, bis eine sichere Berechtigungsprüfung verfügbar ist.</p></div></article>
+          </section>
+
+          <section class="dashboard-view" data-view="premium" hidden>
+            <div class="page-heading"><div><p class="eyebrow">NEXORA PREMIUM</p><h1>Mehr Möglichkeiten.<br /><span>Wenn es soweit ist.</span></h1><p class="page-lead">Premium-Funktionen sind Teil des Plans, aber noch nicht buchbar.</p></div><span class="phase-badge">Abrechnung nicht eingerichtet</span></div>
+            <div class="premium-card"><div class="premium-orb">N</div><div><p class="eyebrow">FREE + PREMIUM</p><h2>Ein stabiles Fundament zuerst.</h2><p>Abos, Zahlungsstatus und Premium-Berechtigungen werden erst ergänzt, wenn Abrechnung und Backend dafür bereit sind.</p><button class="outline-button" type="button" data-view-target="modules">Geplante Module ansehen <span>→</span></button></div></div>
+          </section>
+        </main>
+        <footer class="content-footer"><span>NEXORA · YOUR DISCORD, OUR POWER.</span><span>Vorschau · Keine Anmeldung · Keine Live-Serverdaten</span></footer>
+      </div>
+    </div>
+    <script src="dashboard.js?v=20261206"></script>
+  </body>
+</html>

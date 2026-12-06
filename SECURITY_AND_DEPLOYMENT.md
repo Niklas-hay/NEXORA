@@ -1,6 +1,6 @@
 # NEXORA Backend und Deployment
 
-Dieses Repository enthält einen eigenständigen Node.js-Backendserver ohne externe Laufzeit-Abhängigkeiten. Er liefert die NEXORA-Seite unter derselben Origin aus, stellt Discord-OAuth- und Serverlisten-Endpunkte bereit, verwaltet getrennte Discord- und TEAM-Sitzungen und speichert TEAM-Webseiteneinstellungen serverseitig. Die öffentliche Dashboard-Seite `/dashboard.html` wurde entfernt; es gibt derzeit keine benutzerseitige Discord-Dashboard-Oberfläche. **Bot-Moderation, Nachrichten und andere Bot-Kommandos sind weiterhin nicht implementiert.** Die Oberfläche erfindet dafür keine Aktionen.
+Dieses Repository enthält einen eigenständigen Node.js-Backendserver ohne externe Laufzeit-Abhängigkeiten. Er liefert die NEXORA-Seite unter derselben Origin aus, stellt Discord-OAuth- und Serverlisten-Endpunkte bereit, verwaltet getrennte Discord- und TEAM-Sitzungen und speichert TEAM-Webseiteneinstellungen serverseitig. `/dashboard.html` ist eine öffentliche Vorschau ohne Anmeldung. Sie zeigt keine privaten Discord-Daten; Serververwaltung, Live-Statistiken, Logs, Modulsteuerung und Abrechnung bleiben deaktiviert, bis dafür echte Backend- und Bot-Endpunkte vorhanden sind. **Bot-Moderation, Nachrichten und andere Bot-Kommandos sind weiterhin nicht implementiert.** Die Oberfläche erfindet dafür keine Aktionen.
 
 ## Lokal starten
 
@@ -15,7 +15,7 @@ Voraussetzung ist Node.js 22 oder neuer. Im NEXORA-Ordner:
 
 ## Produktion
 
-Webseite und API müssen dieselbe HTTPS-Origin haben. Der Node-Server kann die Seite direkt ausliefern; alternativ kann ein eigener Reverse Proxy unter derselben Origin HTTPS terminieren und `/auth/*` sowie `/api/*` an Node weiterleiten. GitHub Pages allein kann weder diese API noch sichere Sitzungen bereitstellen. Die GitHub-Pages-Quelle dieses Repositories ist `master` im Stammverzeichnis; nach Veröffentlichung der Entfernung liefert die alte `/dashboard.html`-URL dort einen 404. Bei getrennter Frontend-/API-Origin muss die Integration über einen Same-Origin-Proxy erfolgen; offene Cross-Origin-Cookies oder pauschales CORS werden nicht unterstützt.
+Webseite und API müssen dieselbe HTTPS-Origin haben. Der Node-Server kann die Seite direkt ausliefern; alternativ kann ein eigener Reverse Proxy unter derselben Origin HTTPS terminieren und `/auth/*` sowie `/api/*` an Node weiterleiten. GitHub Pages allein kann weder diese API noch sichere Sitzungen bereitstellen. Auf GitHub Pages funktioniert daher nur die öffentliche Dashboard-Vorschau; Backend-Status, Serverdaten und Änderungen sind dort nicht verbunden. Bei getrennter Frontend-/API-Origin muss die Integration über einen Same-Origin-Proxy erfolgen; offene Cross-Origin-Cookies oder pauschales CORS werden nicht unterstützt.
 
 Setze `NODE_ENV=production`, `PUBLIC_ORIGIN=https://deine-domain.example` und alle benötigten Secrets nur im Secret Store des Hosts. Hinter einem selbst betriebenen Reverse Proxy muss `TRUSTED_PROXY_IPS` die exakten Proxy-IP-Adressen enthalten, damit IP-basierte TEAM-Limits die geprüfte Client-IP verwenden; ohne vertrauenswürdigen Proxy bleibt die direkte Socket-IP maßgeblich. Setze `HOST=0.0.0.0` nur, wenn der Server durch Firewall/Reverse Proxy geschützt ist.
 

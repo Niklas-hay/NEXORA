@@ -108,10 +108,15 @@ test("OAuth, isolated sessions, guild permissions, and published TEAM settings w
   assert.equal(home.status, 200);
   const homeHtml = await home.text();
   assert.match(homeHtml, /name="nexora-backend-url" content="http:\/\/127\.0\.0\.1"/);
-  assert.doesNotMatch(homeHtml, /dashboard\.html/);
+  assert.match(homeHtml, /href="dashboard\.html"/);
   assert.equal(home.headers.get("content-security-policy")?.includes("frame-ancestors 'none'"), true);
-  const removedDashboard = await fetch(`${baseUrl}/dashboard.html`);
-  assert.equal(removedDashboard.status, 404);
+  const dashboard = await fetch(`${baseUrl}/dashboard.html`);
+  assert.equal(dashboard.status, 200);
+  const dashboardHtml = await dashboard.text();
+  assert.match(dashboardHtml, /Öffentliche Vorschau/);
+  assert.doesNotMatch(dashboardHtml, /discord-login|<form/i);
+  assert.equal((await fetch(`${baseUrl}/dashboard.css`)).status, 200);
+  assert.equal((await fetch(`${baseUrl}/dashboard.js`)).status, 200);
 
   const oauthStart = await fetch(`${baseUrl}/auth/discord`, { redirect: "manual" });
   assert.equal(oauthStart.status, 302);
