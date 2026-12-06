@@ -451,3 +451,37 @@ body.team-compact .hero { min-height: 440px; }
   .team-tab { padding: 18px 16px; }
   .team-actions { padding: 0 16px; }
 }
+
+.nav-links a { font-size: 12px; }
+.eyebrow { font-size: 11px; }
+.benefits strong { font-size: 12px; }
+.benefits small { font-size: 10px; }
+.module-heading>p, .section-heading p { font-size: 11px; }
+.module-heading-row p, .module-heading-row a { font-size: 12px; }
+.module-grid strong { font-size: 12px; }
+.module-grid small { font-size: 10px; }
+.feature-list article > span, .feature-list strong { font-size: 12px; }
+.feature-list small { font-size: 11px; }
+.feature-panel-head { font-size: 10px; }
+.control-stats small, .control-stats em { font-size: 9px; }
+.chart-label { font-size: 10px; }
+.popular { font-size: 9px; }
+.price-name small, .price span { font-size: 11px; }
+.price-card li, .price-button { font-size: 12px; }
+.changelog-list time, .changelog-list article div p { font-size: 11px; }
+.changelog-list article div span { font-size: 9px; }
+.changelog-list article div strong { font-size: 12px; }
+.cta > p:not(.eyebrow) { font-size: 12px; }
+.support-card strong, .footer-grid > div:not(.footer-brand) strong { font-size: 12px; }
+.support-card small, .footer-grid > div:not(.footer-brand) a { font-size: 11px; }
+.footer-brand p { font-size: 12px; }
+.footer-bottom { font-size: 10px; }
+.team-button { height: 24px; font-size: 10px; line-height: 24px; padding: 0 9px; }
+.team-header small { font-size: 10px; }
+.team-status { font-size: 10px; }
+.team-dashboard-link { font-size: 11px; }
+.team-nav { font-size: 11px; }
+.team-tabs .team-nav { font-size: 10px; }
+.team-login form label, .team-tab label { font-size: 11px; }
+.team-actions button, .team-logout { font-size: 10px; }
+.modal p { font-size: 12px; }

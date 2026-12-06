@@ -206,3 +206,18 @@ h1 span { color: #a990ff; }
   .premium-orb { width: 65px; height: 65px; border-radius: 19px; font-size: 23px; }
   .content-footer { flex-direction: column; gap: 5px; }
 }
+
+.workspace-label { font-size: 10px; }
+.workspace-label span, .server-copy small, .system-icon { font-size: 9px; }
+.nav-count, .api-mini > span:last-child small, .back-link, .breadcrumbs, .home-link { font-size: 12px; }
+.preview-badge, .refresh-button, .outline-button, .server-button { font-size: 11px; }
+.eyebrow { font-size: 10px; }
+.notice p, .server-copy p, .stat-top, .system-row strong, .settings-row strong { font-size: 12px; }
+.state-chip, .phase-badge, .stat-card > small, .status-chip, .system-state, .text-button { font-size: 10px; }
+.system-row small, .empty-state p, .premium-card p:not(.eyebrow), .settings-row p, .settings-note p { font-size: 11px; }
+.empty-state strong, .mini-module-grid strong, .settings-note strong { font-size: 12px; }
+.mini-module-grid small, .mini-module-grid article > b, .module-card-foot span, .module-card-foot button { font-size: 10px; }
+.search-box input { font-size: 12px; }
+.filter-button, .result-count, .module-card p { font-size: 11px; }
+.module-status { font-size: 9px; }
+.content-footer { font-size: 10px; }
