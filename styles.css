@@ -411,6 +411,8 @@ a { color: inherit; text-decoration: none; }
 .team-header h2 { margin: 4px 0 0; font-size: 18px; }
 .team-status { color: #58d8a4; border: 1px solid rgba(88,216,164,.22); border-radius: 20px; padding: 6px 9px; font-size: 8px; }
 .team-account { display: flex; align-items: center; gap: 8px; }
+.team-dashboard-link { display: inline-flex; min-height: 30px; align-items: center; gap: 6px; border: 1px solid rgba(132,92,255,.42); border-radius: 6px; background: rgba(117,77,239,.13); padding: 0 10px; color: #d7caff; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.team-dashboard-link:hover { border-color: rgba(132,92,255,.75); background: rgba(117,77,239,.24); color: #fff; }
 .team-status-error { color: #ff8585; border-color: rgba(255,133,133,.35); }
 .team-logout { border: 1px solid var(--line); border-radius: 6px; background: rgba(18,21,55,.85); color: #dce0f4; padding: 6px 9px; font-size: 8px; cursor: pointer; }
 .team-login { flex: 1; align-content: center; padding: 24px; }

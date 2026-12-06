@@ -109,6 +109,7 @@ test("OAuth, isolated sessions, guild permissions, and published TEAM settings w
   const homeHtml = await home.text();
   assert.match(homeHtml, /name="nexora-backend-url" content="http:\/\/127\.0\.0\.1"/);
   assert.match(homeHtml, /href="dashboard\.html"/);
+  assert.match(homeHtml, /class="team-dashboard-link" href="dashboard\.html"/);
   assert.equal(home.headers.get("content-security-policy")?.includes("frame-ancestors 'none'"), true);
   const dashboard = await fetch(`${baseUrl}/dashboard.html`);
   assert.equal(dashboard.status, 200);
