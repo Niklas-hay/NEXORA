@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#070a1d" />
     <meta name="description" content="NEXORA ist die All-in-One-Lösung für Sicherheit, Automatisierung und Management deiner Discord-Community." />
+    <meta name="nexora-backend-url" content="" />
     <link rel="canonical" href="https://niklas-hay.github.io/NEXORA/" />
     <title>NEXORA - Deine Discord Community</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -36,7 +37,6 @@
           <a href="#support"><span class="nav-icon headset"></span>Support</a>
         </div>
 
-        <button class="login" type="button" onclick="location.href='dashboard.html'"><span class="discord-mini"></span>Login <b class="login-arrow">↗</b></button>
       </nav>
     </header>
 
@@ -49,7 +49,7 @@
             <p class="tagline">YOUR DISCORD, OUR POWER.</p>
             <p class="lead">Verwalte, schütze und erweitere deine Discord-Community mit NEXORA – dem All-in-One Bot für Sicherheit, Automatisierung und ein besseres Community-Erlebnis.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="dashboard.html"><span class="discord-mini"></span>Bot einladen <b>→</b></a>
+              <button class="button button-primary" type="button" data-action="discord-invite"><span class="discord-mini"></span>Bot einladen <b>→</b></button>
               <a class="button button-secondary" href="#docs"><span class="nav-icon book"></span>Mehr erfahren <b>→</b></a>
             </div>
           </div>
@@ -168,7 +168,7 @@
             <ul>
               <li>NEXORA-Module</li><li>Bis zu 500 Mitglieder</li><li>Community-Statistiken</li><li>Standard-Support</li>
             </ul>
-            <button type="button" class="price-button" data-modal="login-modal">Kostenlos starten</button>
+            <button type="button" class="price-button" disabled>Derzeit nicht verfügbar</button>
           </article>
           <article class="price-card featured">
             <div class="popular">AM BELIEBTESTEN</div>
@@ -177,7 +177,7 @@
             <ul>
               <li>Alle Module inklusive</li><li>Unbegrenzte Mitglieder</li><li>Erweiterte Automatisierung</li><li>Prioritäts-Support</li>
             </ul>
-            <button type="button" class="price-button" data-modal="login-modal">Jetzt upgraden</button>
+            <button type="button" class="price-button" disabled>Derzeit nicht verfügbar</button>
           </article>
           <article class="price-card">
             <div class="price-name"><span>Ultimate</span><small>Für große Netzwerke</small></div>
@@ -185,7 +185,7 @@
             <ul>
               <li>Alles aus Pro</li><li>Mehrere Server</li><li>Individuelle Konfiguration</li><li>Direkter Support</li>
             </ul>
-            <button type="button" class="price-button" data-modal="login-modal">Ultimate wählen</button>
+            <button type="button" class="price-button" disabled>Derzeit nicht verfügbar</button>
           </article>
         </div>
       </section>
@@ -210,7 +210,7 @@
           <p class="eyebrow">STARTE NOCH HEUTE</p>
           <h2>Bring deine Community auf das nächste Level.</h2>
           <p>Lade NEXORA kostenlos auf deinen Discord-Server ein und entdecke alle Möglichkeiten.</p>
-          <button type="button" class="button button-primary" data-modal="invite-modal"><span class="discord-mini"></span>Bot einladen <b>→</b></button>
+          <button type="button" class="button button-primary" data-action="discord-invite"><span class="discord-mini"></span>Bot einladen <b>→</b></button>
         </div>
       </section>
 
@@ -232,27 +232,9 @@
         <div><strong>Rechtliches</strong><a href="#">Impressum</a><a href="#">Datenschutz</a><a href="#">Nutzungsbedingungen</a></div>
       </div>
       <div class="container footer-bottom"><span>© 2026 NEXORA. Alle Rechte vorbehalten.</span><span>Made for Discord Communities</span></div>
-      <button class="team-button" type="button" data-modal="team-modal" aria-label="TEAM-Dashboard öffnen" onclick="const m=document.getElementById('team-modal'); if(m){m.removeAttribute('hidden'); m.style.display='grid'; document.body.style.overflow='hidden';}">TEAM</button>
+      <button class="team-button" type="button" data-modal="team-modal" aria-label="TEAM-Dashboard öffnen">TEAM</button>
     </footer>
 
-    <div class="modal-backdrop" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" hidden>
-      <div class="modal">
-        <button class="modal-close" type="button" aria-label="Schließen">×</button>
-        <span class="modal-discord">Discord</span>
-        <h2 id="login-title">Mit Discord anmelden</h2>
-        <p>Melde dich sicher über dein Discord-Konto bei NEXORA an.</p>
-        <button class="button button-primary modal-action" type="button" onclick="location.href='dashboard.html'">Mit Discord fortfahren</button>
-      </div>
-    </div>
-    <div class="modal-backdrop" id="invite-modal" role="dialog" aria-modal="true" aria-labelledby="invite-title" hidden>
-      <div class="modal">
-        <button class="modal-close" type="button" aria-label="Schließen">×</button>
-        <span class="modal-discord">Discord</span>
-        <h2 id="invite-title">NEXORA einladen</h2>
-        <p>Wähle den Discord-Server aus, auf dem NEXORA aktiviert werden soll.</p>
-        <button class="button button-primary modal-action" type="button" onclick="location.href='dashboard.html'">Weiter zu Discord</button>
-      </div>
-    </div>
     <div class="modal-backdrop team-modal-backdrop" id="team-modal" role="dialog" aria-modal="true" aria-labelledby="team-title" hidden>
       <div class="team-dashboard">
         <button class="modal-close" type="button" aria-label="Dashboard schließen">×</button>
@@ -265,24 +247,37 @@
         <main class="team-content">
           <header class="team-header">
             <div class="team-heading"><small>TEAM-DASHBOARD</small><h2 id="team-title">Webseitenverwaltung</h2></div>
-            <nav class="team-tabs" aria-label="Dashboard-Bereiche">
+            <nav class="team-tabs" id="team-tabs" aria-label="Dashboard-Bereiche" hidden>
               <button class="team-nav active" type="button" data-team-tab="content">Inhalte</button>
               <button class="team-nav" type="button" data-team-tab="appearance">Design</button>
               <button class="team-nav" type="button" data-team-tab="sections">Bereiche</button>
             </nav>
-            <span class="team-status">Lokal gespeichert</span>
+            <div class="team-account"><span class="team-status" id="team-status" role="status" aria-live="polite">Backend nicht verbunden</span><button class="team-logout" id="team-logout" type="button" hidden>Abmelden</button></div>
           </header>
 
+          <section class="team-login" id="team-login">
+            <p class="eyebrow">GESCHÜTZTER BEREICH</p>
+            <h3>TEAM-Anmeldung</h3>
+            <p id="team-login-message">Für den Zugriff muss ein NEXORA-Backend mit serverseitiger Passwortprüfung eingerichtet sein. Ein Passwort wird nicht im Browser gespeichert.</p>
+            <p><a href="SECURITY_AND_DEPLOYMENT.md">Backend- und Deployment-Anleitung</a></p>
+            <form id="team-login-form">
+              <label for="team-password">TEAM-Passwort</label>
+              <input id="team-password" name="password" type="password" autocomplete="current-password" maxlength="200" required />
+              <button class="button button-primary" id="team-login-submit" type="submit" disabled>Anmelden</button>
+            </form>
+          </section>
+
+          <div class="team-editor" id="team-editor" hidden>
           <section class="team-tab active" data-team-panel="content">
-            <label>Hauptüberschrift<input id="team-hero-title" type="text" value="Bring deine Community auf das nächste Level." /></label>
-            <label>Hero-Beschreibung<textarea id="team-hero-lead" rows="3">Verwalte, schütze und erweitere deine Discord-Community mit NEXORA – dem All-in-One Bot für Sicherheit, Automatisierung und ein besseres Community-Erlebnis.</textarea></label>
-            <label>CTA-Beschreibung<textarea id="team-cta-text" rows="3">Lade NEXORA kostenlos auf deinen Discord-Server ein und entdecke alle Möglichkeiten.</textarea></label>
-            <label>Modulüberschrift<input id="team-module-title" type="text" value="10 leistungsstarke Module für deine Discord-Community" /></label>
+            <label>Hauptüberschrift<input id="team-hero-title" type="text" maxlength="120" value="Bring deine Community auf das nächste Level." /></label>
+            <label>Hero-Beschreibung<textarea id="team-hero-lead" rows="3" maxlength="1000">Verwalte, schütze und erweitere deine Discord-Community mit NEXORA – dem All-in-One Bot für Sicherheit, Automatisierung und ein besseres Community-Erlebnis.</textarea></label>
+            <label>CTA-Beschreibung<textarea id="team-cta-text" rows="3" maxlength="500">Lade NEXORA kostenlos auf deinen Discord-Server ein und entdecke alle Möglichkeiten.</textarea></label>
+            <label>Modulüberschrift<input id="team-module-title" type="text" maxlength="160" value="10 leistungsstarke Module für deine Discord-Community" /></label>
           </section>
 
           <section class="team-tab" data-team-panel="appearance">
             <label>Akzentfarbe<input id="team-accent" type="color" value="#845cff" /></label>
-            <label>Fremdfarbe<input id="team-accent-two" type="color" value="#4da5ff" /></label>
+            <label>Sekundärfarbe<input id="team-accent-two" type="color" value="#4da5ff" /></label>
             <label>Dashboard-Dichte<select id="team-density"><option value="normal">Normal</option><option value="compact">Kompakt</option></select></label>
           </section>
 
@@ -292,7 +287,8 @@
             <label class="team-toggle"><span>Support anzeigen</span><input id="team-show-support" type="checkbox" checked /></label>
           </section>
 
-          <footer class="team-actions"><button id="team-reset" type="button">Zurücksetzen</button><button id="team-save" type="button">Änderungen veröffentlichen</button></footer>
+          <footer class="team-actions"><button id="team-reset" type="button">Standardwerte veröffentlichen</button><button id="team-save" type="button">Änderungen veröffentlichen</button></footer>
+          </div>
         </main>
       </div>
     </div>
