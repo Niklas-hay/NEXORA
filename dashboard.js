@@ -78,6 +78,23 @@ async function refreshStatus() {
     }
 
     setApiStatus("ready", "Backend erreichbar", "Health-Endpunkt antwortet erfolgreich.");
+    if (health.bridge === "NEXORA") {
+      // Live-Modus über die NEXORA-Bridge (live.js übernimmt Anmeldung und Serverdaten)
+      const live = health.online;
+      const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+      set("oauth-row-state", live ? "Bereit" : "Offline");
+      set("oauth-detail", "Anmeldung mit Discord direkt im Dashboard (oben rechts).");
+      set("bot-row-state", live ? "Online" : "Offline");
+      set("bot-detail", live ? "NEXORA ist über die Bridge verbunden." : "Die Bridge läuft, aber NEXORA ist nicht verbunden.");
+      if (!document.body.dataset.liveUser) {
+        set("bot-overview-status", live ? "Online" : "Offline");
+        set("bot-overview-detail", live ? "Bot über die Bridge verbunden" : "Bot nicht verbunden");
+        document.getElementById("connection-notice").querySelector("p").textContent = live
+          ? "Live-Modus: Melde dich oben rechts mit Discord an, um deine Server zu verwalten."
+          : "Die NEXORA-Bridge ist erreichbar, aber der Bot ist gerade nicht verbunden.";
+      }
+      return;
+    }
     const oauthLabel = document.getElementById("oauth-row-state");
     const oauthDetail = document.getElementById("oauth-detail");
     if (oauthLabel) oauthLabel.textContent = health.discordOAuthReady ? "Konfiguriert" : "Nicht konfiguriert";
